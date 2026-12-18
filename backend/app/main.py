@@ -264,10 +264,10 @@ def get_attendance(attendance_date: date | None = Query(default=None)):
         calculated_times = calculate_log_times(punch_in, punch_out)
         work_in_24hr = datetime.strptime(work_in, "%I:%M %p").strftime("%H:%M:%S")
         late_time = calculate_late_time(calculated_times["LogIn"], work_in_24hr)
-        late_deduction = calculate_late_deduction(float(row["MonthlySalary"]), late_time)
+        late_deduction = calculate_late_deduction(float(row["MonthlySalary"]), late_time, row["AttendanceDate"])
         work_out_24hr = datetime.strptime(work_out, "%I:%M %p").strftime("%H:%M:%S")
         ot_time = calculate_ot_time(calculated_times["LogOut"], work_out_24hr)
-        ot_credit = calculate_ot_credit(float(row["MonthlySalary"]), ot_time)
+        ot_credit = calculate_ot_credit(float(row["MonthlySalary"]), ot_time, row["AttendanceDate"])
 
         daily_salary = calculate_daily_salary(
             row["MonthlySalary"],

@@ -72,7 +72,6 @@ def round_to_nearest_30_minutes(time_value):
     interval = 30 * 60
 
     remainder = total_seconds % interval
-    print(remainder)
 
     if remainder <= 900:
         rounded_seconds = total_seconds - remainder
@@ -84,7 +83,6 @@ def round_to_nearest_30_minutes(time_value):
 
     rounded_time = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
-    print(rounded_time)
     return rounded_time
 
 
@@ -111,23 +109,24 @@ def calculate_late_time(log_in, work_in):
     else:
         late_time = late_difference
 
-    print(late_time)
     return late_time
 
 # Calculate Late Deduction
-def calculate_late_deduction(monthly_salary, late_time):
 
-    monthly_working_hours = 240
+def calculate_late_deduction(monthly_salary, late_time, attendance_date):
+
+    days_in_month = monthrange(
+        attendance_date.year,
+        attendance_date.month
+    )[1]
+
+    monthly_working_hours = days_in_month * 8
 
     hourly_salary = monthly_salary / monthly_working_hours
 
     late_hours = late_time.total_seconds() / 3600
 
     late_deduction = late_hours * hourly_salary
-
-    print("Hourly Salary:", hourly_salary)
-    print("Late Hours:", late_hours)
-    print("Late Deduction:", late_deduction)
 
     return round(late_deduction, 2)
 
@@ -143,12 +142,17 @@ def calculate_ot_time(log_out, work_out):
     else:
         ot_time = ot_difference
 
-    print(ot_time)
     return ot_time
 
 # Calculate OT Credit
-def calculate_ot_credit(monthly_salary, ot_time):
-    monthly_working_hours = 240
+def calculate_ot_credit(monthly_salary, ot_time, attendance_date):
+
+    days_in_month = monthrange(
+        attendance_date.year,
+        attendance_date.month
+    )[1]
+
+    monthly_working_hours = days_in_month * 8
     ot_multiplier = 1.5
 
     hourly_salary = monthly_salary / monthly_working_hours
@@ -157,11 +161,4 @@ def calculate_ot_credit(monthly_salary, ot_time):
 
     ot_credit = ot_hours * hourly_salary * ot_multiplier
 
-    print("Hourly Salary:", hourly_salary)
-    print("OT Hours:", ot_hours)
-    print("OT Multiplier:", ot_multiplier)
-    print("OT Credit:", ot_credit)
-
     return round(ot_credit, 2)
-
-# %%

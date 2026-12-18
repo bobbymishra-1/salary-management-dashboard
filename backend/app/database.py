@@ -15,10 +15,6 @@ DB_SERVER = os.getenv("DB_SERVER")
 DB_NAME = os.getenv("DB_NAME")
 DB_DRIVER = os.getenv("DB_DRIVER")
 
-print("DB SERVER:", DB_SERVER)
-print("DB NAME:", DB_NAME)
-print("DB DRIVER:", repr(DB_DRIVER))
-
 # Build SQL Server connection string
 connection_string = (
     f"DRIVER={{{DB_DRIVER}}};"
